@@ -26,7 +26,7 @@ def log(filename: Optional[str] = None) -> Callable[[Callable[P, R]], Callable[P
             try:
                 result: R = func(*args, **kwargs)
             except Exception as e:
-                error_message: str = f"{func.__name__} error: {type(e).__name__}." f"Inputs: {args}, {kwargs}"
+                error_message: str = f"{func.__name__} error: {type(e).__name__}. " f"Inputs: {args}, {kwargs}"
                 write_log(error_message)
                 raise
             else:
